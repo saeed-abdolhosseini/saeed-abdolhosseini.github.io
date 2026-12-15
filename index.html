@@ -4,354 +4,437 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saeed Abdolhosseini | Integrated &amp; Silicon Photonics</title>
-<meta name="description" content="Saeed Abdolhosseini — Electrical Engineer and Ph.D. student at Saint Louis University working on integrated and silicon photonics, nanofabrication, and high-speed device testing.">
+<meta name="description" content="Saeed Abdolhosseini, Electrical Engineer and Ph.D. student at Saint Louis University working on integrated and silicon photonics, nanofabrication, and high-speed device testing.">
+<meta name="theme-color" content="#f6f5f0">
+<meta property="og:type" content="website">
 <meta property="og:title" content="Saeed Abdolhosseini | Integrated & Silicon Photonics">
-<meta property="og:description" content="Electrical Engineer · Silicon photonics · Nanofabrication · Device testing">
+<meta property="og:description" content="Electrical engineer working on silicon photonics, nanofabrication, and device testing.">
+<meta property="og:url" content="https://saeed-abdolhosseini.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='13' r='8' fill='none' stroke='%2316181d' stroke-width='3'/%3E%3Cpath d='M2 26h28' stroke='%23d4410f' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#0f1b2d; --ink-2:#3b4a5e; --muted:#6b7a8f; --line:#e3e8ef;
-  --bg:#ffffff; --bg-soft:#f6f8fb; --accent:#0e7c86; --accent-2:#14b8c4; --hero:#0b1626;
+  --paper:#f6f5f0; --paper-2:#eceae2; --ink:#16181d; --ink-2:#464b55; --muted:#6f747d;
+  --line:#dcd9cf; --accent:#d4410f; --gold:#b8913a;
+  --serif:Newsreader,Georgia,serif; --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px;-webkit-font-smoothing:antialiased}
-a{color:var(--accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+body{overflow-x:clip;font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.mono{font-family:var(--mono);font-size:13px;letter-spacing:.02em}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ink);color:var(--paper);padding:10px 14px;z-index:100;border-radius:4px}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+/* link with drawn underline */
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s var(--ease),color .2s}
+.ul:hover{background-size:100% 1px}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(11,22,38,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-nav .brand{color:#fff;font-weight:600;letter-spacing:.2px}
-nav ul{display:flex;gap:26px;list-style:none}
-nav ul a{color:#c5d1e0;font-size:14px;font-weight:500}
-nav ul a:hover{color:#fff;text-decoration:none}
-.menu-btn{display:none;background:none;border:0;color:#fff;font-size:22px;cursor:pointer}
+nav{position:sticky;top:0;z-index:50;background:rgba(246,245,240,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:-.01em}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{font-size:14.5px;color:var(--ink-2)}
+nav ul a:hover{color:var(--ink)}
+.menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px;margin-right:-10px;font:500 14px var(--sans)}
 
 /* hero */
-.hero{background:radial-gradient(1200px 500px at 85% -10%,rgba(20,184,196,.28),transparent 60%),radial-gradient(800px 400px at -10% 110%,rgba(14,124,134,.25),transparent 60%),var(--hero);color:#fff;padding:150px 0 100px;position:relative;overflow:hidden}
-.hero svg.waves{position:absolute;right:-60px;top:70px;width:560px;opacity:.22;pointer-events:none}
-.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent-2);margin-bottom:18px}
-.hero h1{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(40px,6vw,64px);line-height:1.08;letter-spacing:-.5px;margin-bottom:18px}
-.hero p.lead{font-size:clamp(17px,2vw,20px);color:#c5d1e0;max-width:640px;margin-bottom:34px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:8px;font-weight:600;font-size:15px;transition:.2s}
-.btn.primary{background:var(--accent-2);color:#06202a}
-.btn.primary:hover{background:#3dd0da;text-decoration:none}
-.btn.ghost{border:1px solid rgba(255,255,255,.25);color:#fff}
-.btn.ghost:hover{background:rgba(255,255,255,.08);text-decoration:none}
-.btn svg{width:18px;height:18px}
+.hero{overflow-x:clip;min-height:calc(100svh - 64px);display:flex;align-items:center;padding:48px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;width:100%}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.2vw,96px);line-height:.98;letter-spacing:-.035em;margin-bottom:28px}
+.hero h1 em{font-style:italic;color:var(--ink-2)}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--ink-2);max-width:34em;margin-bottom:40px;line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;font-size:15px;transition:transform .2s var(--ease),background .2s}
+.btn:hover{background:#2a2d35;transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.tlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;font-size:15px}
+.tlink span{transition:transform .25s var(--ease)}
+.tlink:hover span{transform:translate(2px,-2px)}
+
+.device{position:relative;aspect-ratio:520/450;width:100%}
+.device svg{width:100%;height:100%;overflow:visible}
+.device .lbl{font:400 12.5px var(--sans);fill:var(--muted)}
+/* bowtie animation: 8s story, drift in, trap, enhanced emission */
+.device *{transform-box:fill-box;transform-origin:center}
+.wave path{animation:wave 2.4s linear infinite}
+.wave .d2{animation-delay:.8s}.wave .d3{animation-delay:1.6s}
+@keyframes wave{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(54px);opacity:0}}
+.hot{animation:hot 8s var(--ease) infinite}
+@keyframes hot{0%,40%{transform:scale(.7);opacity:.55}52%{transform:scale(1.25);opacity:1}60%,92%{transform:scale(1);opacity:.95}100%{transform:scale(.7);opacity:.55}}
+.lobes{animation:lobes 1.6s ease-in-out infinite}
+@keyframes lobes{50%{opacity:.45}}
+.qe{animation:qe 8s linear infinite}
+@keyframes qe{
+  0%{transform:translate(44px,-168px);opacity:0}
+  5%{opacity:1}
+  14%{transform:translate(82px,-132px)}
+  24%{transform:translate(30px,-110px)}
+  33%{transform:translate(58px,-74px)}
+  41%{transform:translate(14px,-56px)}
+  47%{transform:translate(4px,-22px)}
+  52%{transform:translate(0,0)}
+  60%{transform:translate(1.5px,-1px)}68%{transform:translate(-1px,1.5px)}76%{transform:translate(1px,1px)}84%{transform:translate(-1.5px,-.5px)}
+  93%{transform:translate(0,0);opacity:1}
+  100%{transform:translate(0,0);opacity:0}}
+.emit{opacity:0;animation:emitOn 8s linear infinite}
+@keyframes emitOn{0%,53%{opacity:0}57%,92%{opacity:1}100%{opacity:0}}
+.emit circle{animation:ripple 1.5s ease-out infinite;stroke-width:1.4}
+.emit .r2{animation-delay:.5s}.emit .r3{animation-delay:1s}
+@keyframes ripple{from{transform:scale(1);opacity:.9}to{transform:scale(7);opacity:0}}
+.ball{transform-box:view-box;transform-origin:0 0;animation:ball 8s linear infinite}
+@keyframes ball{0%{opacity:0;transform:translate(420.0px,335.0px)}5%{opacity:1;transform:translate(400.0px,335.0px)}14%{transform:translate(330.0px,335.0px)}18.8%{transform:translate(318.2px,337.5px)}23.5%{transform:translate(308.1px,344.1px)}28.2%{transform:translate(299.2px,353.4px)}33.0%{transform:translate(291.2px,364.0px)}37.8%{transform:translate(283.7px,374.6px)}42.5%{transform:translate(276.3px,383.9px)}47.2%{transform:translate(268.5px,390.5px)}52.0%{transform:translate(260.0px,393.0px)}93%{transform:translate(260px,393px);opacity:1}100%{transform:translate(260px,393px);opacity:0}}
+
+/* entrance */
+[data-enter]>*{opacity:0;transform:translateY(14px);animation:enter .9s var(--ease) forwards}
+[data-enter]>*:nth-child(2){animation-delay:.08s}
+[data-enter]>*:nth-child(3){animation-delay:.16s}
+[data-enter]>*:nth-child(4){animation-delay:.24s}
+.device[data-in]{opacity:0;animation:fade 1.4s .25s var(--ease) forwards}
+@keyframes enter{to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
 
 /* sections */
-section{padding:90px 0}
-section.soft{background:var(--bg-soft)}
-.sec-head{margin-bottom:44px}
-.sec-head .eyebrow{color:var(--accent);margin-bottom:8px}
-.sec-head h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(28px,4vw,38px);letter-spacing:-.3px}
+.sec{border-top:1px solid var(--line);padding:clamp(64px,9vw,112px) 0}
+.sec .wrap{display:grid;grid-template-columns:minmax(180px,250px) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+.sec-head{align-self:start;position:sticky;top:96px}
+.sec-head .n{color:var(--accent);display:block;margin-bottom:10px}
+.sec-head h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em}
 
 /* about */
-.about{display:grid;grid-template-columns:1.4fr 1fr;gap:56px;align-items:start}
-.about p{color:var(--ink-2);margin-bottom:16px;font-size:17px}
-.focus{background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:28px}
-.focus h3{font-size:14px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
-.focus li{list-style:none;padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;color:var(--ink-2);font-size:15px}
-.focus li:last-child{border:0}
-.focus li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent-2);margin-top:8px}
+.about-text p{font-size:clamp(18px,1.6vw,20.5px);line-height:1.6;color:var(--ink-2);margin-bottom:20px;max-width:36em}
+.about-text p:first-child{font-family:var(--serif);font-size:clamp(23px,2.3vw,29px);line-height:1.38;color:var(--ink);letter-spacing:-.01em}
+.about-text strong{font-weight:500;color:var(--ink)}
+.focus-h{margin-top:44px;font-size:15px;font-weight:600;color:var(--ink);padding:0 0 10px;border-bottom:1px solid var(--line)}
+.focus{display:grid;grid-template-columns:1fr}
+.focus li{list-style:none;display:flex;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 
-/* timeline */
-.timeline{position:relative;padding-left:32px}
-.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
-.item{position:relative;margin-bottom:36px}
-.item::before{content:"";position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
-.item-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.item h3{font-size:18px;font-weight:600}
-.item .date{font-size:14px;color:var(--muted);font-weight:500;white-space:nowrap}
-.item .org{color:var(--accent);font-weight:500;font-size:15px;margin-bottom:8px}
-.item p{color:var(--ink-2);font-size:15.5px}
+/* experience */
+.rows{list-style:none;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.row .date{color:var(--muted);font-size:15px;padding-top:2px}
+.row h3{font-size:18px;font-weight:600;letter-spacing:-.005em}
+.row .org{color:var(--ink-2);font-family:var(--serif);font-style:italic;font-size:17.5px;margin:2px 0 8px}
+.row p{color:var(--ink-2);font-size:15.5px;max-width:42em}
 
 /* education */
-.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;transition:.2s}
-.card:hover{box-shadow:0 10px 30px rgba(15,27,45,.07);transform:translateY(-2px)}
-.edu .deg{font-weight:600;font-size:17px;margin-bottom:6px}
-.edu .school{color:var(--accent);font-weight:500;font-size:15px}
-.edu .meta{color:var(--muted);font-size:14px;margin-top:12px}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.edu>div{border-top:2px solid var(--ink);padding-top:18px}
+.edu .deg{font-family:var(--serif);font-size:22px;line-height:1.2;margin-bottom:10px}
+.edu .school{font-weight:500;font-size:15.5px}
+.edu .meta{color:var(--muted);font-size:15px;margin-top:6px}
 
 /* projects */
-.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.proj .tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);background:rgba(14,124,134,.08);padding:4px 10px;border-radius:20px;margin-bottom:14px}
-.proj h3{font-size:17px;font-weight:600;line-height:1.4;margin-bottom:10px}
-.proj p{color:var(--ink-2);font-size:15px}
-.proj.feature{grid-column:span 2;background:linear-gradient(135deg,#0b1626,#123247);color:#fff;border:0}
-.proj.feature p{color:#c5d1e0}
-.proj.feature .tag{background:rgba(20,184,196,.18);color:var(--accent-2)}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;background:var(--ink);color:var(--paper);border-radius:6px;padding:clamp(24px,4vw,44px);margin-bottom:56px}
+.feature .tag{color:#ff8a5c}
+.feature h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.4vw,31px);line-height:1.15;letter-spacing:-.015em;margin:12px 0 14px}
+.feature p{color:#b9bcc3;font-size:15.5px}
+.eye{background:#0e0f12;border:1px solid #2a2d35;border-radius:4px;aspect-ratio:4/3;padding:18px;position:relative}
+.eye svg{width:100%;height:100%}
+.eye .scan{animation:scan 3.2s linear infinite}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(320px)}}
+.plist{display:grid;grid-template-columns:1fr 1fr;column-gap:48px;list-style:none}
+.plist li{border-top:1px solid var(--line);padding:22px 0 30px}
+.tag{color:var(--accent);font-size:14.5px;font-weight:500}
+.plist h3{font-size:17.5px;font-weight:600;line-height:1.35;margin:8px 0 8px;letter-spacing:-.005em}
+.plist p{color:var(--ink-2);font-size:15px}
+
+
+/* animated figures */
+.feature .fig{border-color:#2a2d35}
+
+.fig{position:relative;aspect-ratio:16/10;background:#fbfaf7;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.fig canvas{display:block;width:100%;height:100%}
+.plist .fig{margin-bottom:18px}
 
 /* publications */
-.pubs{list-style:none}
-.pub{display:grid;grid-template-columns:1fr auto;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.pub:first-child{border-top:1px solid var(--line)}
-.pub h3{font-size:16.5px;font-weight:600;line-height:1.45;margin-bottom:6px}
-.pub h3 a{color:var(--ink)}
+.pubs{list-style:none;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,300px);gap:28px;align-items:start;padding:24px 0;border-bottom:1px solid var(--line)}
+.pub .yr{color:var(--muted);font-size:15px;padding-top:3px}
+.pub h3{font-family:var(--serif);font-weight:400;font-size:20px;line-height:1.3;letter-spacing:-.005em;margin-bottom:6px}
 .pub h3 a:hover{color:var(--accent)}
 .pub .auth{color:var(--ink-2);font-size:14.5px}
 .pub .auth b{color:var(--ink);font-weight:600}
-.pub .venue{text-align:right;font-size:14px;white-space:nowrap}
-.pub .venue i{display:block;font-style:normal;font-weight:600;color:var(--accent)}
-.pub .venue span{color:var(--muted)}
-.more{margin-top:24px;font-size:15px;color:var(--ink-2)}
+.pub .venue{font-family:var(--serif);font-style:italic;font-size:16.5px;color:var(--ink-2);margin-top:8px}
+.pub .venue span{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-left:10px}
+.more{margin-top:28px;font-size:15.5px;color:var(--ink-2)}
+.more a{color:var(--ink);font-weight:500}
 
 /* skills */
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.skills h3{font-size:15px;font-weight:600;margin-bottom:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13.5px;padding:6px 12px;border-radius:6px;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2)}
+.skills{list-style:none;border-top:1px solid var(--line)}
+.skills li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--line)}
+.skills h3{font-size:15.5px;font-weight:600}
+.skills p{color:var(--ink-2);font-size:15.5px;display:flex;flex-wrap:wrap;gap:4px 22px}
+.skills p span{white-space:nowrap}
+.skills p span::before{content:"";display:inline-block;width:4px;height:4px;background:var(--accent);margin:0 9px 3px 0;vertical-align:middle}
 
 /* contact */
-.contact{background:var(--hero);color:#fff;text-align:center}
-.contact h2{font-family:Fraunces,serif;font-weight:600;font-size:clamp(28px,4vw,40px);margin-bottom:14px}
-.contact p{color:#c5d1e0;max-width:560px;margin:0 auto 30px;font-size:17px}
-.contact .btns{justify-content:center}
-footer{background:#08111d;color:#7f8ea3;text-align:center;font-size:13.5px;padding:22px 0}
+.contact{background:var(--ink);color:var(--paper);padding:clamp(80px,12vw,150px) 0 48px}
+.contact .n{color:#ff8a5c}
+.contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,60px);letter-spacing:-.025em;line-height:1.05;margin:14px 0 20px;max-width:14em}
+.contact p{color:#b9bcc3;max-width:36em;font-size:17.5px;margin-bottom:44px}
+.mail{font-family:var(--serif);font-size:clamp(26px,4.4vw,58px);letter-spacing:-.02em;line-height:1.1;display:inline-block;word-break:break-word;padding-bottom:4px}
+.mail:hover{color:#ff8a5c}
+.contact .links{display:flex;gap:28px;margin-top:36px;flex-wrap:wrap}
+.contact .links a{color:var(--paper)}
+footer{margin-top:clamp(72px,10vw,120px);padding-top:22px;border-top:1px solid #2a2d35;display:flex;justify-content:space-between;gap:16px;color:#8a8f98;font-size:14px;flex-wrap:wrap}
 
-.reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-
-@media (max-width:860px){
-  nav ul{display:none;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:#0b1626;padding:8px 24px 16px}
-  nav ul.open{display:flex}
-  nav ul li a{display:block;padding:10px 0}
-  .menu-btn{display:block}
-  .about,.edu,.projects{grid-template-columns:1fr}
-  .proj.feature{grid-column:auto}
-  .pub{grid-template-columns:1fr}
-  .pub .venue{text-align:left}
-  .hero svg.waves{display:none}
-  section{padding:70px 0}
+@media (max-width:960px){
+  .hero{min-height:auto;padding:40px 0 64px}
+  .hero .wrap{grid-template-columns:1fr}
+  .device{max-width:520px}
+  .sec .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .sec-head{position:static}
+  .feature{grid-template-columns:1fr}
+  .pub{grid-template-columns:52px minmax(0,1fr)}
+  .pub .fig{grid-column:2}
 }
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  nav ul{display:none;position:fixed;inset:64px 0 0 0;flex-direction:column;gap:0;background:var(--paper);padding:12px clamp(20px,5vw,48px)}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:16px 0;font-family:var(--serif);font-size:28px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .focus,.plist,.edu{grid-template-columns:1fr}
+  .row,.skills li{grid-template-columns:minmax(0,1fr);gap:6px}
+  .pub{grid-template-columns:minmax(0,1fr);gap:10px}
+  .pub .fig{grid-column:auto}
+  .btn{width:100%}
+  }
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-enter]>*,.device[data-in]{opacity:1;transform:none}
+  .emit{opacity:1}.emit circle{opacity:.5}.ball{transform:translate(260px,393px)}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
-<nav>
+<nav id="nav">
   <div class="wrap">
     <a href="#top" class="brand">Saeed Abdolhosseini</a>
-    <button class="menu-btn" aria-label="Menu" onclick="document.getElementById('nav-links').classList.toggle('open')">&#9776;</button>
+    <button class="menu-btn" aria-controls="nav-links" aria-expanded="false">Menu</button>
     <ul id="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#contact">Contact</a></li>
+      <li><a class="ul" href="#about">About</a></li>
+      <li><a class="ul" href="#experience">Experience</a></li>
+      <li><a class="ul" href="#projects">Projects</a></li>
+      <li><a class="ul" href="#publications">Publications</a></li>
+      <li><a class="ul" href="#skills">Skills</a></li>
+      <li><a class="ul" href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <svg class="waves" viewBox="0 0 400 300" fill="none" aria-hidden="true">
-    <circle cx="220" cy="150" r="90" stroke="#14b8c4" stroke-width="2"/>
-    <circle cx="220" cy="150" r="70" stroke="#14b8c4" stroke-width="1" stroke-dasharray="4 6"/>
-    <line x1="0" y1="256" x2="400" y2="256" stroke="#14b8c4" stroke-width="2"/>
-    <path d="M0 256 Q 25 236 50 256 T 100 256 T 150 256 T 200 256 T 250 256 T 300 256 T 350 256 T 400 256" stroke="#14b8c4" stroke-width="1"/>
-    <path d="M140 150 Q 160 120 180 150 T 220 150 T 260 150 T 300 150" stroke="#14b8c4" stroke-width="1"/>
-  </svg>
   <div class="wrap">
-    <span class="eyebrow">Electrical Engineer · Ph.D. Student</span>
-    <h1>Saeed Abdolhosseini</h1>
-    <p class="lead">Integrated &amp; silicon photonics, nanofabrication, and high-speed device testing — from simulation and layout through cleanroom fabrication to measurement.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:abdolhosseini.sa@gmail.com">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Get in touch</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/saeed-abdolhosseini-3370b042b" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.270 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn</a>
-      <a class="btn ghost" href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.84 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.16 4.44L24 9.5z"/></svg>Google Scholar</a>
+    <div data-enter>
+      <h1>Saeed<br>Abdolhosseini</h1>
+      <p class="lead">Electrical engineer and Ph.D. student at Saint Louis University, working on integrated and silicon photonics, nanofabrication, and high-speed device testing, from simulation and layout through cleanroom fabrication to measurement.</p>
+      <div class="actions">
+        <a class="btn" href="mailto:abdolhosseini.sa@gmail.com">Get in touch
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="tlink ul" href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
+        <a class="tlink ul" href="https://www.linkedin.com/in/saeed-abdolhosseini-3370b042b" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <div class="device" data-in role="img" aria-label="Animation of a gold plasmonic bowtie nanoantenna: polarized light creates a field hotspot in the nanogap, a quantum emitter drifts in and is optically trapped there, and its emission is enhanced.">
+      <svg viewBox="0 0 520 450" fill="none">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="#dcd9cf" stroke-width=".6"/></pattern>
+          <radialGradient id="fadeG"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+          <mask id="fade"><rect width="520" height="450" fill="url(#fadeG)"/></mask>
+          <linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2c272"/><stop offset="1" stop-color="#b8913a"/></linearGradient>
+          <radialGradient id="hot"><stop offset="0" stop-color="#ff6a2b" stop-opacity=".95"/><stop offset=".35" stop-color="#d4410f" stop-opacity=".45"/><stop offset="1" stop-color="#d4410f" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="520" height="450" fill="url(#grid)" mask="url(#fade)"/>
+
+        <!-- incident light, polarised across the gap -->
+        <g class="wave" stroke="#d4410f" stroke-width="1" opacity=".5"><path d="M120 34H400"/><path d="M120 34H400" class="d2"/><path d="M120 34H400" class="d3"/></g>
+        <g class="lbl-g"><path d="M40 52h44M40 52l7-5M40 52l7 5M84 52l-7-5M84 52l-7 5" stroke="#16181d" stroke-width="1.3"/><text class="lbl" x="48" y="40">E</text></g>
+        <text class="lbl" x="420" y="56">λ, k ↓</text>
+
+        <!-- near-field lobes -->
+        <g class="lobes" stroke="#d4410f" stroke-dasharray="3 5" fill="none">
+          <ellipse cx="260" cy="200" rx="44" ry="26" opacity=".55"/>
+          <ellipse cx="260" cy="200" rx="78" ry="44" opacity=".3"/>
+          <ellipse cx="260" cy="200" rx="116" ry="64" opacity=".15"/>
+        </g>
+
+        <!-- Au bowtie -->
+        <path d="M86 110 L243 194 Q249 200 243 206 L86 290 Z" fill="url(#au)" stroke="#9c7a2c" stroke-width="1.2" stroke-linejoin="round"/>
+        <path d="M434 110 L277 194 Q271 200 277 206 L434 290 Z" fill="url(#au)" stroke="#9c7a2c" stroke-width="1.2" stroke-linejoin="round"/>
+        <text class="lbl" x="118" y="204" style="fill:#5c4512">Au</text>
+        <text class="lbl" x="384" y="204" style="fill:#5c4512">Au</text>
+
+        <!-- hotspot -->
+        <circle class="hot" cx="260" cy="200" r="38" fill="url(#hot)"/>
+
+        <!-- enhanced emission, after trapping -->
+        <g class="emit" stroke="#d4410f" fill="none">
+          <circle class="r1" cx="260" cy="200" r="16"/><circle class="r2" cx="260" cy="200" r="16"/><circle class="r3" cx="260" cy="200" r="16"/>
+        </g>
+
+        <!-- quantum emitter: drifts in, gets trapped -->
+        <g class="qe"><circle cx="260" cy="200" r="11" stroke="#d4410f" stroke-width="1.2" opacity=".6"/><circle cx="260" cy="200" r="5.5" fill="#16181d"/></g>
+
+        <!-- gap dimension -->
+        <path d="M249 226v12M271 226v12M249 232h22" stroke="#6f747d" stroke-width="1"/>
+        <text class="lbl" x="232" y="256">&lt;30 nm</text>
+
+        <!-- trapping potential -->
+        <g>
+          <path d="M100 340H190C224 340 236 398 260 398S296 340 330 340H420" stroke="#16181d" stroke-width="1.4"/>
+          <circle class="ball" r="5" fill="#16181d"/>
+          <text class="lbl" x="100" y="328">U(x), trap potential</text>
+        </g>
+
+        <!-- legend -->
+        <g transform="translate(100 436)">
+          <circle cx="4" cy="-4" r="4" fill="#16181d"/><text class="lbl" x="14" y="0">quantum emitter</text>
+          <circle cx="146" cy="-4" r="5" fill="url(#hot)"/><text class="lbl" x="158" y="0">gap hotspot</text>
+          <path d="M262 -9l10 5-10 5z" fill="url(#au)"/><text class="lbl" x="280" y="0">bowtie</text>
+        </g>
+      </svg>
     </div>
   </div>
 </header>
 
-<section id="about">
+<main>
+<section id="about" class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">About</span><h2>Building light-based devices, end to end</h2></div>
-    <div class="about">
-      <div class="reveal">
-        <p>I am a Ph.D. student in Electrical and Computer Engineering at <strong>Saint Louis University</strong>. My work centers on silicon photonics — in particular MOSCAP-driven electro-optic microring modulators — spanning device design in Ansys Lumerical, chip layout in Python with gdsfactory, post-foundry cleanroom processing, and high-speed optical testing.</p>
-        <p>Before photonics, my research covered bio-impedance and live-cell imaging at the University of Tehran and first-principles modeling of 2D materials. That breadth gives me a practical, hands-on approach to fabrication and measurement problems.</p>
-        <p>I hold M.Sc. degrees from Baylor University (GPA 3.9/4) and Amirkabir University of Technology (GPA 4/4).</p>
-      </div>
-      <div class="focus reveal">
-        <h3>Core focus</h3>
-        <ul>
-          <li>Silicon &amp; heterogeneously integrated photonics</li>
-          <li>Electro-optic microring modulators</li>
-          <li>Cleanroom nanofabrication (EBL, RIE, ALD, lift-off)</li>
-          <li>High-speed optical &amp; RF device testing</li>
-          <li>Plasmonics &amp; nanophotonic simulation</li>
-        </ul>
-      </div>
+    <div class="sec-head"><h2>About</h2></div>
+    <div class="about-text">
+      <p>I work on photonic device design, numerical simulation, and cleanroom fabrication, with a focus on integrated photonics, silicon photonics, and plasmonics. Using COMSOL and Lumerical, I investigate how material properties and device geometry affect optical performance and guide fabrication decisions.</p>
+      <p>My hands-on cleanroom experience includes electron-beam lithography, photolithography, reactive ion etching, wet etching, and thin-film deposition through electron-beam and thermal evaporation. I have refined lithography and etching recipes to improve pattern definition, etch quality, and process consistency.</p>
+      <p>I combine simulation and experimental work to evaluate device designs and address fabrication challenges.</p>
+      <h3 class="focus-h">Core focus</h3>
+      <ul class="focus">
+        <li>Silicon &amp; heterogeneously integrated photonics</li>
+        <li>Electro-optic microring modulators</li>
+        <li>Cleanroom nanofabrication (EBL, RIE, ALD, lift-off)</li>
+        <li>High-speed optical &amp; RF device testing</li>
+        <li>Plasmonics &amp; nanophotonic simulation</li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="experience" class="soft">
+<section id="experience" class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Experience</span><h2>Research &amp; engineering</h2></div>
-    <div class="timeline">
-      <div class="item reveal">
-        <div class="item-top"><h3>Ph.D. Researcher</h3><span class="date">Jun 2025 – Present</span></div>
-        <div class="org">Electrical &amp; Computer Engineering, Saint Louis University</div>
-        <p>Doctoral research in integrated photonics and nanofabrication.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Research Assistant</h3><span class="date">Sep 2023 – Apr 2025</span></div>
-        <div class="org">Electrical &amp; Computer Engineering, Baylor University</div>
-        <p>Designed and simulated a MOSCAP-based electro-optic microring modulator (Lumerical FDTD, MODE, INTERCONNECT) and laid out the passive chip in Python with gdsfactory for foundry fabrication. On returned chips, removed SiO₂ cladding by RIE, deposited HfO₂ by ALD and a transparent conducting oxide by sputtering, and built contact pads using EBL, thermal evaporation, and lift-off.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Visiting Researcher</h3><span class="date">Mar 2024 – Dec 2024</span></div>
-        <div class="org">Shimadzu Institute Nanotechnology Research Center, UT Arlington</div>
-        <p>Developed RIE and photolithography recipes: tuned RIE conditions to selectively remove SiO₂ cladding while minimizing damage to underlying silicon, and optimized exposure dose for a bilayer resist lift-off process.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Research Assistant</h3><span class="date">Sep 2021 – Aug 2023</span></div>
-        <div class="org">Institute of Applied Materials, Karlsruhe Institute of Technology (KIT)</div>
-        <p>Characterized Li-ion battery anodes and cathodes with electrochemical impedance spectroscopy. Assembled half- and full cells in a glovebox, cycled them to set states of charge, and fitted spectra with equivalent-circuit models to extract contact, ionic, and charge-transfer resistances.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Research Assistant</h3><span class="date">Sep 2019 – Aug 2021</span></div>
-        <div class="org">School of Electrical &amp; Computer Engineering, University of Tehran</div>
-        <p>Designed and fabricated needle electrodes for impedance-based discrimination of benign versus cancerous lymph-node tissue. Used live-cell microscopy and image processing to track 2D and 3D cancer cell cultures over time.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Research Assistant</h3><span class="date">Sep 2017 – Aug 2019</span></div>
-        <div class="org">School of Electrical &amp; Computer Engineering, University of Tehran</div>
-        <p>Applied density functional theory to evaluate 2D materials as Li-ion battery anodes, computing storage capacities, open-circuit voltages, and lithium diffusion pathways.</p>
-      </div>
-      <div class="item reveal">
-        <div class="item-top"><h3>Research Assistant</h3><span class="date">Sep 2015 – Aug 2017</span></div>
-        <div class="org">Electrical Engineering, Amirkabir University of Technology</div>
-        <p>Modeled GaAs/AlGaAs multiple-quantum-well slow-light devices in Python, studying how barrier width, layer thickness, and well count affect the slowdown factor.</p>
-      </div>
-    </div>
+    <div class="sec-head"><h2>Research &amp; engineering</h2></div>
+    <ol class="rows">
+      <li class="row"><span class="date">Jun 2025 to Present</span><div><h3>Ph.D. Researcher</h3><div class="org">Electrical &amp; Computer Engineering, Saint Louis University</div><p>Doctoral research in integrated photonics and nanofabrication.</p></div></li>
+      <li class="row"><span class="date">Sep 2023 to Apr 2025</span><div><h3>Research Assistant</h3><div class="org">Electrical &amp; Computer Engineering, Baylor University</div><p>Designed and simulated a MOSCAP-based electro-optic microring modulator (Lumerical FDTD, MODE, INTERCONNECT) and laid out the passive chip in Python with gdsfactory for foundry fabrication. On returned chips, removed SiO₂ cladding by RIE, deposited HfO₂ by ALD and a transparent conducting oxide by sputtering, and built contact pads using EBL, thermal evaporation, and lift-off.</p></div></li>
+      <li class="row"><span class="date">Mar 2024 to Dec 2024</span><div><h3>Visiting Researcher</h3><div class="org">Shimadzu Institute Nanotechnology Research Center, UT Arlington</div><p>Developed RIE and photolithography recipes: tuned RIE conditions to selectively remove SiO₂ cladding while minimizing damage to underlying silicon, and optimized exposure dose for a bilayer resist lift-off process.</p></div></li>
+      <li class="row"><span class="date">Sep 2019 to Aug 2021</span><div><h3>Research Assistant</h3><div class="org">School of Electrical &amp; Computer Engineering, University of Tehran</div><p>Designed and fabricated needle electrodes for impedance-based discrimination of benign versus cancerous lymph-node tissue. Used live-cell microscopy and image processing to track 2D and 3D cancer cell cultures over time.</p></div></li>
+      <li class="row"><span class="date">Sep 2017 to Aug 2019</span><div><h3>Research Assistant</h3><div class="org">School of Electrical &amp; Computer Engineering, University of Tehran</div><p>Applied density functional theory to evaluate 2D materials as Li-ion battery anodes, computing storage capacities, open-circuit voltages, and lithium diffusion pathways.</p></div></li>
+      <li class="row"><span class="date">Sep 2015 to Aug 2017</span><div><h3>Research Assistant</h3><div class="org">Electrical Engineering, Amirkabir University of Technology</div><p>Modeled GaAs/AlGaAs multiple-quantum-well slow-light devices in Python, studying how barrier width, layer thickness, and well count affect the slowdown factor.</p></div></li>
+    </ol>
   </div>
 </section>
 
-<section id="education">
+<section id="education" class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Education</span><h2>Academic background</h2></div>
+    <div class="sec-head"><h2>Education</h2></div>
     <div class="edu">
-      <div class="card reveal"><div class="deg">Ph.D., Electrical &amp; Computer Engineering</div><div class="school">Saint Louis University</div><div class="meta">Jun 2025 – Present</div></div>
-      <div class="card reveal"><div class="deg">M.Sc., Electrical &amp; Computer Engineering</div><div class="school">Baylor University</div><div class="meta">Sep 2023 – Apr 2025 · GPA 3.9/4</div></div>
-      <div class="card reveal"><div class="deg">M.Sc., Electrical Engineering</div><div class="school">Amirkabir University of Technology</div><div class="meta">Sep 2015 – Aug 2017 · GPA 4/4</div></div>
+      <div><div class="deg">Ph.D., Electrical &amp; Computer Engineering</div><div class="school">Saint Louis University</div><div class="meta">Jun 2025 to Present</div></div>
+      <div><div class="deg">M.Sc., Electrical &amp; Computer Engineering</div><div class="school">Baylor University</div><div class="meta">Sep 2023 to Apr 2025, GPA 3.9/4</div></div>
+      <div><div class="deg">M.Sc., Electrical Engineering</div><div class="school">Amirkabir University of Technology</div><div class="meta">Sep 2015 to Aug 2017, GPA 4/4</div></div>
     </div>
   </div>
 </section>
 
-<section id="projects" class="soft">
+<section id="projects" class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Projects</span><h2>Selected projects</h2></div>
-    <div class="projects">
-      <div class="card proj feature reveal">
-        <span class="tag">Photonics · Testing</span>
-        <h3>Optical Setup for High-Speed Electro-Optic Modulator Testing</h3>
-        <p>Built a test bench with a tunable laser, polarizer, PM fiber, and XYZ stages with goniometer for chip coupling. A bias tee combined DC bias with AWG high-speed signals delivered by a GSG probe; the output fed a digital communications analyzer for eye-diagram measurements, demonstrating microring modulator operation up to 25 Gb/s.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Plasmonics · Fabrication</span>
-        <h3>Plasmonic Nanoantennas for Trapping &amp; Quantum Emitter Enhancement</h3>
-        <p>Designed rounded and bowtie nanoantennas in COMSOL; fabricated them with EBL, laser lithography, e-beam evaporation, and lift-off; confirmed sub-30 nm tip-to-tip gaps by SEM.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Nanomaterials</span>
-        <h3>CNT/ZnO Heterostructures for UV Photodetection</h3>
-        <p>Grew carbon nanotubes on Si/SiO₂ by CVD, characterized them with SEM and Raman spectroscopy, then grew ZnO on the CNTs in a second CVD step to form heterostructures.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Simulation</span>
-        <h3>ENZ ITO / LT-GaAs Hybrid Bolometer</h3>
-        <p>Transient COMSOL semiconductor simulations of photocarrier generation and light-induced ITO resistance change, including picosecond-scale current modulation versus pump-pulse delay.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Nanophotonics</span>
-        <h3>Plasmonic Resonators for Sensing &amp; Slow Light</h3>
-        <p>MIM waveguide structures with square-ring and triangle–elliptical-ring resonators analyzed by FDTD and coupled-mode theory for refractive-index sensing and plasmon-induced transparency.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Nanophotonics</span>
-        <h3>Graphene-Based Near-Infrared Absorber</h3>
-        <p>Lumerical FDTD study of a graphene / silicon grating / SiO₂ / gold structure predicting near-unity narrowband absorption via critical coupling to a guided-mode resonance.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">RF · Hardware</span>
-        <h3>1.4 GHz Low-Noise Amplifier</h3>
-        <p>Designed in ADS for 15 ± 1 dB gain, ≤1.5 dB noise figure, and 20% bandwidth; laid out the FR-4 board, assembled it, and validated S-parameters on a VNA against simulation.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Analog IC</span>
-        <h3>Fully Differential CMOS OTA</h3>
-        <p>Single-stage OTA with bias and common-mode feedback for the sample-and-hold of an 8-bit pipelined ADC, verified across process corners and temperature.</p>
-      </div>
-      <div class="card proj reveal">
-        <span class="tag">Digital IC</span>
-        <h3>Low-Power 6T SRAM Cell</h3>
-        <p>SRAM cell with precharge, sense amplifier, and write driver; optimized static power, created layouts, and compared pre/post-layout timing, noise margins, and PVT behavior.</p>
-      </div>
+    <div class="sec-head"><h2>Selected projects</h2></div>
+    <div>
+      <article class="feature">
+        <div>
+          <span class="tag">Plasmonics, fabrication</span>
+          <h3>Plasmonic Nanoantennas for Trapping &amp; Quantum Emitter Enhancement</h3>
+          <p>Designed rounded and bowtie nanoantennas in COMSOL; fabricated them with EBL, laser lithography, e-beam evaporation, and lift-off; confirmed sub-30 nm tip-to-tip gaps by SEM.</p>
+        </div>
+        <div class="fig" data-fig="nanofab" role="img" aria-label="Animation of the nanoantenna fabrication flow: electron-beam lithography, resist development, gold evaporation, lift-off, and SEM inspection of a sub-30 nm gap."></div>
+      </article>
+      <ul class="plist">
+        <li><div class="fig" data-fig="setup" role="img" aria-label="Animation of the test bench: a tunable laser feeds a polarizer and yellow fiber to an XYZ stage that couples light into the chip, a GSG probe drives the microring from an AWG and DC supply through a bias tee, and the output fiber goes through an optical amplifier to a DCA that builds an eye diagram."></div><span class="tag">Photonics, testing</span><h3>Optical Setup for High-Speed Electro-Optic Modulator Testing</h3><p>Built a test bench with a tunable laser, polarizer, PM fiber, and XYZ stages with goniometer for chip coupling. A bias tee combined DC bias with AWG high-speed signals delivered by a GSG probe; the output fed a digital communications analyzer for eye-diagram measurements, demonstrating microring modulator operation up to 25 Gb/s.</p></li>
+        <li><div class="fig" data-fig="cnt" role="img" aria-label="Animation of CVD growth of carbon nanotubes, ZnO growth on the nanotubes, and photocurrent rising when UV light is switched on."></div><span class="tag">Nanomaterials</span><h3>CNT/ZnO Heterostructures for UV Photodetection</h3><p>Grew carbon nanotubes on Si/SiO₂ by CVD, characterized them with SEM and Raman spectroscopy, then grew ZnO on the CNTs in a second CVD step to form heterostructures.</p></li>
+        <li><div class="fig" data-fig="bolo" role="img" aria-label="Animation of a pump-probe delay scan on an ITO/LT-GaAs bolometer with the current modulation plotted against delay in picoseconds."></div><span class="tag">Simulation</span><h3>ENZ ITO / LT-GaAs Hybrid Bolometer</h3><p>Transient COMSOL semiconductor simulations of photocarrier generation and light-induced ITO resistance change, including picosecond-scale current modulation versus pump-pulse delay.</p></li>
+        <li><div class="fig" data-fig="mims" role="img" aria-label="Animation of a MIM square-ring resonator whose transmission dip red-shifts as the surrounding refractive index increases."></div><span class="tag">Nanophotonics</span><h3>Plasmonic Resonators for Sensing &amp; Slow Light</h3><p>MIM waveguide structures with square-ring and triangle-elliptical-ring resonators analyzed by FDTD and coupled-mode theory for refractive-index sensing and plasmon-induced transparency.</p></li>
+        <li><div class="fig" data-fig="absorb" role="img" aria-label="Animation of a wavelength sweep on a graphene, silicon grating, SiO2 and gold stack, with reflection vanishing at the near-unity absorption peak."></div><span class="tag">Nanophotonics</span><h3>Graphene-Based Near-Infrared Absorber</h3><p>Lumerical FDTD study of a graphene / silicon grating / SiO₂ / gold structure predicting near-unity narrowband absorption via critical coupling to a guided-mode resonance.</p></li>
+        <li><div class="fig" data-fig="lna" role="img" aria-label="Animation of a 1.4 GHz LNA amplifying a signal by 15 dB, with simulated and VNA-measured S21 and noise figure across a 20 percent band."></div><span class="tag">RF, hardware</span><h3>1.4 GHz Low-Noise Amplifier</h3><p>Designed in ADS for 15 ± 1 dB gain, ≤1.5 dB noise figure, and 20% bandwidth; laid out the FR-4 board, assembled it, and validated S-parameters on a VNA against simulation.</p></li>
+        <li><div class="fig" data-fig="ota" role="img" aria-label="Animation of a sample-and-hold output tracking and holding the input, with differential outputs centred on a common-mode level set by CMFB."></div><span class="tag">Analog IC</span><h3>Fully Differential CMOS OTA</h3><p>Single-stage OTA with bias and common-mode feedback for the sample-and-hold of an 8-bit pipelined ADC, verified across process corners and temperature.</p></li>
+        <li><div class="fig" data-fig="sram" role="img" aria-label="Animation of a 6T SRAM cell during write 1, read, write 0 and read, with word line, bit lines, sense-amp enable and stored node waveforms."></div><span class="tag">Digital IC</span><h3>Low-Power 6T SRAM Cell</h3><p>SRAM cell with precharge, sense amplifier, and write driver; optimized static power, created layouts, and compared pre/post-layout timing, noise margins, and PVT behavior.</p></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section id="publications">
+<section id="publications" class="sec">
   <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Publications</span><h2>Selected publications</h2></div>
-    <ul class="pubs">
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1109/JLT.2025.3542364" target="_blank" rel="noopener">Enhanced linearity of MOSCAP-driven silicon microring modulator</a></h3><div class="auth"><b>S. Abdolhosseini</b>, W.-C. Hsu, A. X. Wang</div></div><div class="venue"><i>Journal of Lightwave Technology</i><span>Feb 2025</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1364/PRJ.528975" target="_blank" rel="noopener">Heterogeneously integrated silicon–conductive oxide MOSCAP microring modulator array</a></h3><div class="auth">W.-C. Hsu, <b>S. Abdolhosseini</b>, H. Rong, R. Kumar, B. Zechmann, A. X. Wang</div></div><div class="venue"><i>Photonics Research</i><span>Dec 2024</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1364/JLT.36.005593" target="_blank" rel="noopener">Narrow band total absorber at near-infrared wavelengths using monolayer graphene and sub-wavelength grating based on critical coupling</a></h3><div class="auth">A. Akhavan, <b>S. Abdolhosseini</b>, H. Ghafoorifard, H. Habibiyan</div></div><div class="venue"><i>Journal of Lightwave Technology</i><span>Dec 2018</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://digital-library.theiet.org/content/journals/10.1049/iet-opt.2018.0028" target="_blank" rel="noopener">Metal–insulator–metal waveguide-coupled asymmetric resonators for sensing and slow light applications</a></h3><div class="auth">A. Akhavan, H. Ghafoorifard, <b>S. Abdolhosseini</b>, H. Habibiyan</div></div><div class="venue"><i>IET Optoelectronics</i><span>Oct 2018</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1070/QEL16409" target="_blank" rel="noopener">A theoretical study of the influence of barrier thickness variations on optical properties of a semiconductor multiple quantum well slow light device</a></h3><div class="auth"><b>S. Abdolhosseini</b>, H. Kaatuzian, R. Kohandani, B. Choupanzadeh</div></div><div class="venue"><i>Quantum Electronics</i><span>Jan 2018</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1364/AO.56.009556" target="_blank" rel="noopener">Plasmon-induced transparency based on a triangle cavity coupled with an ellipse-ring resonator</a></h3><div class="auth">A. Akhavan, H. Ghafoorifard, <b>S. Abdolhosseini</b>, H. Habibiyan</div></div><div class="venue"><i>Applied Optics</i><span>Dec 2017</span></div></li>
-      <li class="pub reveal"><div><h3><a href="https://doi.org/10.1364/AO.56.007331" target="_blank" rel="noopener">Analysis and investigation of temperature and hydrostatic pressure effects on optical characteristics of multiple quantum well slow light devices</a></h3><div class="auth"><b>S. Abdolhosseini</b>, R. Kohandani, H. Kaatuzian</div></div><div class="venue"><i>Applied Optics</i><span>Sep 2017</span></div></li>
+    <div class="sec-head"><h2>Selected publications</h2></div>
+    <div>
+      <ol class="pubs">
+        <li class="pub"><span class="yr">2025</span><div><h3><a class="ul" href="https://doi.org/10.1109/JLT.2025.3542364" target="_blank" rel="noopener">Enhanced linearity of MOSCAP-driven silicon microring modulator</a></h3><div class="auth"><b>S. Abdolhosseini</b>, W.-C. Hsu, A. X. Wang</div><div class="venue">Journal of Lightwave Technology<span>Feb 2025</span></div></div><div class="fig" data-fig="plin" role="img" aria-label="Animation of a microring resonance shifting with drive voltage while the laser sits at the maximum-slope point, giving an output that follows the drive linearly."></div></li>
+        <li class="pub"><span class="yr">2024</span><div><h3><a class="ul" href="https://doi.org/10.1364/PRJ.528975" target="_blank" rel="noopener">Heterogeneously integrated silicon-conductive oxide MOSCAP microring modulator array</a></h3><div class="auth">W.-C. Hsu, <b>S. Abdolhosseini</b>, H. Rong, R. Kumar, B. Zechmann, A. X. Wang</div><div class="venue">Photonics Research<span>Dec 2024</span></div></div><div class="fig" data-fig="parray" role="img" aria-label="Animation of four microrings of different radii on one bus waveguide, each shifting its own resonance dip to encode data on its wavelength."></div></li>
+        <li class="pub"><span class="yr">2018</span><div><h3><a class="ul" href="https://doi.org/10.1364/JLT.36.005593" target="_blank" rel="noopener">Narrow band total absorber at near-infrared wavelengths using monolayer graphene and sub-wavelength grating based on critical coupling</a></h3><div class="auth">A. Akhavan, <b>S. Abdolhosseini</b>, H. Ghafoorifard, H. Habibiyan</div><div class="venue">Journal of Lightwave Technology<span>Dec 2018</span></div></div><div class="fig" data-fig="pabs" role="img" aria-label="Animation of absorption spectra under coupled-mode theory: peak absorption reaches one when absorption and radiation rates are equal."></div></li>
+        <li class="pub"><span class="yr">2018</span><div><h3><a class="ul" href="https://digital-library.theiet.org/content/journals/10.1049/iet-opt.2018.0028" target="_blank" rel="noopener">Metal-insulator-metal waveguide-coupled asymmetric resonators for sensing and slow light applications</a></h3><div class="auth">A. Akhavan, H. Ghafoorifard, <b>S. Abdolhosseini</b>, H. Habibiyan</div><div class="venue">IET Optoelectronics<span>Oct 2018</span></div></div><div class="fig" data-fig="pmim" role="img" aria-label="Animation of a light pulse slowed in a MIM section with asymmetric resonators compared with a reference waveguide, showing group delay."></div></li>
+        <li class="pub"><span class="yr">2018</span><div><h3><a class="ul" href="https://doi.org/10.1070/QEL16409" target="_blank" rel="noopener">A theoretical study of the influence of barrier thickness variations on optical properties of a semiconductor multiple quantum well slow light device</a></h3><div class="auth"><b>S. Abdolhosseini</b>, H. Kaatuzian, R. Kohandani, B. Choupanzadeh</div><div class="venue">Quantum Electronics<span>Jan 2018</span></div></div><div class="fig" data-fig="pmqwb" role="img" aria-label="Animation of GaAs/AlGaAs multiple quantum wells: thinner barriers increase tunnelling coupling and split the well levels."></div></li>
+        <li class="pub"><span class="yr">2017</span><div><h3><a class="ul" href="https://doi.org/10.1364/AO.56.009556" target="_blank" rel="noopener">Plasmon-induced transparency based on a triangle cavity coupled with an ellipse-ring resonator</a></h3><div class="auth">A. Akhavan, H. Ghafoorifard, <b>S. Abdolhosseini</b>, H. Habibiyan</div><div class="venue">Applied Optics<span>Dec 2017</span></div></div><div class="fig" data-fig="ppit" role="img" aria-label="Animation of plasmon-induced transparency: a transparency window opens between two transmission dips from a triangle cavity coupled to an ellipse-ring resonator."></div></li>
+        <li class="pub"><span class="yr">2017</span><div><h3><a class="ul" href="https://doi.org/10.1364/AO.56.007331" target="_blank" rel="noopener">Analysis and investigation of temperature and hydrostatic pressure effects on optical characteristics of multiple quantum well slow light devices</a></h3><div class="auth"><b>S. Abdolhosseini</b>, R. Kohandani, H. Kaatuzian</div><div class="venue">Applied Optics<span>Sep 2017</span></div></div><div class="fig" data-fig="pmqwtp" role="img" aria-label="Animation of quantum-well absorption red-shifting with temperature and blue-shifting with hydrostatic pressure."></div></li>
+      </ol>
+      <p class="more">Full list on <a class="ul" href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></p>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="sec">
+  <div class="wrap">
+    <div class="sec-head"><h2>Technical toolkit</h2></div>
+    <ul class="skills">
+      <li><h3>Modeling &amp; Simulation</h3><p><span>Ansys Lumerical (FDTD, MODE, INTERCONNECT)</span><span>COMSOL Multiphysics</span><span>ADS</span><span>VASP</span></p></li>
+      <li><h3>Programming &amp; Layout</h3><p><span>Python</span><span>gdsfactory</span><span>KLayout</span><span>BEAMER (EBL data prep)</span></p></li>
+      <li><h3>Microfabrication</h3><p><span>Electron-beam lithography</span><span>Laser lithography</span><span>Photolithography</span><span>RIE</span><span>ALD</span><span>Thermal evaporation</span><span>E-beam evaporation</span><span>Sputtering</span><span>CVD</span></p></li>
+      <li><h3>Characterization &amp; Metrology</h3><p><span>SEM</span><span>EIS</span><span>Ellipsometry</span><span>Profilometry</span><span>Raman</span><span>I-V / C-V</span></p></li>
+      <li><h3>Optical &amp; Electrical Testing</h3><p><span>Vector Network Analyzer</span><span>Digital Communications Analyzer</span><span>Optical Spectrum Analyzer</span><span>Signal analyzer</span><span>Tunable lasers</span><span>Arbitrary Waveform Generator</span></p></li>
     </ul>
-    <p class="more reveal">Full list on <a href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar →</a></p>
   </div>
 </section>
-
-<section id="skills" class="soft">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="eyebrow">Skills</span><h2>Technical toolkit</h2></div>
-    <div class="skills">
-      <div class="card reveal"><h3>Modeling &amp; Simulation</h3><div class="chips"><span class="chip">Ansys Lumerical (FDTD, MODE, INTERCONNECT)</span><span class="chip">COMSOL Multiphysics</span><span class="chip">ADS</span><span class="chip">VASP</span></div></div>
-      <div class="card reveal"><h3>Programming &amp; Layout</h3><div class="chips"><span class="chip">Python</span><span class="chip">gdsfactory</span><span class="chip">KLayout</span><span class="chip">BEAMER (EBL data prep)</span></div></div>
-      <div class="card reveal"><h3>Microfabrication</h3><div class="chips"><span class="chip">Electron-beam lithography</span><span class="chip">Laser lithography</span><span class="chip">Photolithography</span><span class="chip">RIE</span><span class="chip">ALD</span><span class="chip">Thermal evaporation</span><span class="chip">E-beam evaporation</span><span class="chip">Sputtering</span><span class="chip">CVD</span></div></div>
-      <div class="card reveal"><h3>Characterization &amp; Metrology</h3><div class="chips"><span class="chip">SEM</span><span class="chip">EIS</span><span class="chip">Ellipsometry</span><span class="chip">Profilometry</span><span class="chip">Raman</span><span class="chip">I-V / C-V</span></div></div>
-      <div class="card reveal"><h3>Optical &amp; Electrical Testing</h3><div class="chips"><span class="chip">Vector Network Analyzer</span><span class="chip">Digital Communications Analyzer</span><span class="chip">Optical Spectrum Analyzer</span><span class="chip">Signal analyzer</span><span class="chip">Tunable lasers</span><span class="chip">Arbitrary Waveform Generator</span></div></div>
-    </div>
-  </div>
-</section>
+</main>
 
 <section id="contact" class="contact">
-  <div class="wrap reveal">
+  <div class="wrap">
     <h2>Let's connect</h2>
     <p>I'm open to research collaborations and industry opportunities in silicon photonics, nanofabrication, and optoelectronic device testing.</p>
-    <div class="btns">
-      <a class="btn primary" href="mailto:abdolhosseini.sa@gmail.com">abdolhosseini.sa@gmail.com</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/saeed-abdolhosseini-3370b042b" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn ghost" href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+    <a class="mail ul" href="mailto:abdolhosseini.sa@gmail.com">abdolhosseini.sa@gmail.com</a>
+    <div class="links">
+      <a class="tlink ul" href="https://www.linkedin.com/in/saeed-abdolhosseini-3370b042b" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="tlink ul" href="https://scholar.google.com/citations?user=hVwu6y4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a>
     </div>
+    <footer><span>© <span id="yr"></span> Saeed Abdolhosseini</span><a class="ul" href="#top">Back to top ↑</a></footer>
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Saeed Abdolhosseini</footer>
-
+<script src="figs.js" defer></script>
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
-document.querySelectorAll('#nav-links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav-links').classList.remove('open')));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const nav=document.getElementById('nav'),menu=document.getElementById('nav-links'),btn=document.querySelector('.menu-btn');
+const setMenu=o=>{menu.classList.toggle('open',o);btn.setAttribute('aria-expanded',o);btn.textContent=o?'Close':'Menu';document.body.style.overflow=o?'hidden':''};
+btn.addEventListener('click',()=>setMenu(!menu.classList.contains('open')));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>8),{passive:true});
 </script>
 </body>
 </html>
